@@ -1,0 +1,12 @@
+-- Устанавливаем цель по твоему пути
+local remote = game:GetService("ReplicatedStorage").Events.Gameplay.Lift
+
+-- Запускаем бесконечный цикл
+while true do
+    -- Используем pcall, чтобы скрипт не падал от лагов сервера
+    pcall(function()
+        remote:InvokeServer()
+    end)
+    -- Минимальная задержка, чтобы не кикнуло
+    task.wait(0.001)
+end
